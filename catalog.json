@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "path": "translate/src/app/pages/translate/pose-viewers/playable-video-encoder.ts"
+  },
+  {
+    "id": 2,
+    "path": "apex-studio/apps/app/packages/renderer/src/lib/media/audio-decoder.worker.ts"
+  },
+  {
+    "id": 3,
+    "path": "apex-studio/apps/app/packages/renderer/src/lib/media/types.ts"
+  },
+  {
+    "id": 4,
+    "path": "apex-studio/apps/app/packages/renderer/src/lib/media/video-decoder.worker.ts"
+  },
+  {
+    "id": 5,
+    "path": "remotion/packages/web-renderer/src/add-sample.ts"
+  },
+  {
+    "id": 6,
+    "path": "remotion/packages/web-renderer/src/mediabunny-cleanups.ts"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "name": "libbench",
+  "version": "1.0.0",
+  "description": "Benchmark for generating codes depending on a library.",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest"
+  },
+  "dependencies": {
+    "jsdom": "^29.1.0",
+    "mediabunny": "^1.42.0",
+    "vitest": "^4.1.5"
+  }
+}
