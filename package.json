@@ -7,11 +7,15 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "vitest"
+    "test": "vitest",
+    "test:browser": "vitest --config=vitest.browser.config.ts"
   },
   "dependencies": {
     "jsdom": "^29.1.0",
     "mediabunny": "^1.42.0",
     "vitest": "^4.1.5"
+  },
+  "devDependencies": {
+    "@vitest/browser-playwright": "^4.1.5"
   }
 }
