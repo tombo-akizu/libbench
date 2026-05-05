@@ -1,51 +1,38 @@
-// @vitest-environment jsdom
-
 import { describe, it, expect, vi } from "vitest";
-import { Output } from "mediabunny";
 import { PlayableVideoEncoder } from "./playable-video-encoder";
 
+async function getImageBitmap(width: number, height: number): ImageBitmap {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "red";
+  ctx.fillRect(0, 0, width, height);
+  return await createImageBitmap(canvas);
+}
+
 describe("PlayableVideoEncoder", () => {
-  it("Construct PlayableVideoEncoder with odd size", async () => {
-    const imageBitmapMock = {
-      width: 101,
-      height: 91,
-      close: vi.fn(),
-    } as unknown as ImageBitmap;
+  describe("init", () => {
+    it("Initialize width and height by reshaped odd-sized ImageBitmap", async () => {
+      const bitmap = await getImageBitmap(101, 101);
+      const encoder = new PlayableVideoEncoder(bitmap, 60);
+      await encoder.init();
 
-    const encoder = new PlayableVideoEncoder(imageBitmapMock, 30);
+      expect(encoder.width).toBe(102);
+      expect(encoder.height).toBe(102);
+      expect(encoder.fps).toBe(60);
+      expect(encoder.output.state).toBe("started");
+    });
 
-    const addVideoTrackMock = vi.spyOn(Output.prototype, "addVideoTrack");
-    const startMock = vi.spyOn(Output.prototype, "start");
+    it("Initialize width and height by even-sized ImageBitmap", async () => {
+      const bitmap = await getImageBitmap(100, 100);
+      const encoder = new PlayableVideoEncoder(bitmap, 60);
+      await encoder.init();
 
-    await encoder.init();
-
-    expect(encoder instanceof PlayableVideoEncoder).toBe(true);
-    expect(encoder.width).toBe(102);
-    expect(encoder.height).toBe(92);
-    expect(encoder.output.state).toBe("started");
-    expect(addVideoTrackMock).toHaveBeenCalled();
-    expect(startMock).toHaveBeenCalled();
-  });
-
-  it("Construct PlayableVideoEncoder with even size", async () => {
-    const imageBitmapMock = {
-      width: 100,
-      height: 90,
-      close: vi.fn(),
-    } as unknown as ImageBitmap;
-
-    const encoder = new PlayableVideoEncoder(imageBitmapMock, 30);
-
-    const addVideoTrackMock = vi.spyOn(Output.prototype, "addVideoTrack");
-    const startMock = vi.spyOn(Output.prototype, "start");
-
-    await encoder.init();
-
-    expect(encoder instanceof PlayableVideoEncoder).toBe(true);
-    expect(encoder.width).toBe(100);
-    expect(encoder.height).toBe(90);
-    expect(encoder.output.state).toBe("started");
-    expect(addVideoTrackMock).toHaveBeenCalled();
-    expect(startMock).toHaveBeenCalled();
+      expect(encoder.width).toBe(100);
+      expect(encoder.height).toBe(100);
+      expect(encoder.fps).toBe(60);
+      expect(encoder.output.state).toBe("started");
+    });
   });
 });
