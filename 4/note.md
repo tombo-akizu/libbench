@@ -1,0 +1,9 @@
+- getVerifiedKeyPacket
+  - `EncodedPacketSink`のメソッドを呼び出す
+    - `getPacket`, `getKeyPacket`, `getFirstKeyPacket`, `getNextKeyPacket`
+    - `AssetState`に依存している
+- getNextKeyPacketSafe
+  - `EncodedPacket`を受け取り、`getNextKeyPacket`を例外処理しながら呼び出す
+  - `AssetState`に依存している
+- handleConfigure
+  - `Input`や`EncodedPacketSink`を生成するが、ノイズが多い
