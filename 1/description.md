@@ -24,7 +24,7 @@ constructor(private image: ImageBitmap, fps: number)
 async init()
 ```
 
-- 以下の要件を満たす動画を作成するために、フィールド`output`, フィールド`bitmapSource`を準備する。
+- 以下の要件を満たす動画を作成するために、フィールド`output`, フィールド`bitmapSource`を初期化する。
   - fast start形式のMP4
   - 圧縮方式はAVC
   - ビットレートは高くする
@@ -37,6 +37,7 @@ async addFrame(image: ImageBitmap)
 
 - 引数`image`の画像を、作成中の動画の末尾に追加する。
   - 画像のサイズが動画のサイズと一致しない場合、画像を`resizeQuality: 'high'`でリサイズしてから追加する。
+- 各画像は、コンストラクタに与えられた`fps`の逆数秒だけ表示される。
 
 ## method `finalize`
 
